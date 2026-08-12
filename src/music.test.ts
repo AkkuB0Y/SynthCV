@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { chordName, chordToMidiNotes } from './music.ts'
+import { chordName, chordToMidiNotes, tonicMidi } from './music.ts'
 
 describe('chordToMidiNotes', () => {
   it('builds G7 as C major degree 5 type 5', () => {
-    expect(chordToMidiNotes(48, 'major', 5, 5)).toEqual([55, 59, 62, 65])
+    expect(chordToMidiNotes(tonicMidi(3, 0), 'major', 5, 5)).toEqual([55, 59, 62, 65])
   })
 
   it('builds a C major triad on degree 1', () => {
@@ -40,5 +40,12 @@ describe('chordName', () => {
 
   it('returns an empty string for invalid input', () => {
     expect(chordName(48, 'major', 9, 1)).toBe('')
+  })
+})
+
+describe('tonicMidi', () => {
+  it('maps octave and pitch class to midi', () => {
+    expect(tonicMidi(3, 0)).toBe(48)
+    expect(tonicMidi(4, 7)).toBe(67)
   })
 })

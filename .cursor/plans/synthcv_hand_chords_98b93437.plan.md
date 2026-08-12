@@ -13,13 +13,13 @@ todos:
     status: completed
   - id: stabilizer
     content: "Phase 3: stabilizer.ts majority vote over 8-frame ring buffer plus 300ms absence release; wire vision to logic and show raw/committed counts and chord name on screen, still silent"
-    status: pending
+    status: completed
   - id: audio
     content: "Phase 4: audio.ts PolySynth into filter/reverb/limiter, Start audio button calling Tone.start(), sustained chord with voice-leading note diffing on change"
-    status: pending
+    status: completed
   - id: ui
     content: "Phase 5: control panel for tonic, mode, octave, waveform, cutoff, volume, swap hands, stability window; chord banner and on-screen finger cheat sheet"
-    status: pending
+    status: completed
   - id: polish
     content: "Phase 6: colour landmarks by recognition state, README with setup and gesture tables, then optional extensions"
     status: pending

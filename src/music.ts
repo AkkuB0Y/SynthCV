@@ -1,5 +1,11 @@
 export type Mode = 'major' | 'minor'
 
+export const TONICS = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'] as const
+
+export function tonicMidi(octave: number, pitchClass: number): number {
+  return octave * 12 + pitchClass + 12
+}
+
 const MAJOR_OFFSETS = [0, 2, 4, 5, 7, 9, 11] as const
 const MINOR_OFFSETS = [0, 2, 3, 5, 7, 8, 10] as const
 
@@ -27,7 +33,7 @@ const CHORD_SUFFIX: Readonly<Record<number, string>> = {
   9: '5',
 }
 
-const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'] as const
+const NOTE_NAMES = TONICS
 
 function isDegree(degree: number): boolean {
   return Number.isInteger(degree) && degree >= 1 && degree <= 8

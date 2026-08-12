@@ -20,4 +20,15 @@ export const CONFIG = {
   music: {
     defaultTonicMidi: 48,
   },
+  audio: {
+    filterFrequency: 2000,
+    reverbDecay: 2,
+    reverbWet: 0.25,
+    envelope: {
+      attack: 0.05,
+      decay: 0.2,
+      sustain: 0.8,
+      release: 1.5,
+    },
+  },
 }

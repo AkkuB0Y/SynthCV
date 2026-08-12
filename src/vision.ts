@@ -1,11 +1,20 @@
 import { FilesetResolver, HandLandmarker } from '@mediapipe/tasks-vision'
 import { CONFIG } from './config.ts'
 
+export type VisionHand = {
+  landmarks: Array<{ x: number; y: number; z: number }>
+  handedness: string
+}
+
 export type VisionElements = {
   video: HTMLVideoElement
   canvas: HTMLCanvasElement
   fps: HTMLElement
   status: HTMLElement
+}
+
+export type VisionCallbacks = {
+  onFrame?: (hands: VisionHand[], timestampMs: number) => void
 }
 
 let rafId = 0
@@ -74,7 +83,10 @@ function drawFrame(
   }
 }
 
-export async function startVision(elements: VisionElements): Promise<void> {
+export async function startVision(
+  elements: VisionElements,
+  callbacks: VisionCallbacks = {},
+): Promise<void> {
   stopVision()
   elements.status.textContent = 'Starting camera…'
 
@@ -112,10 +124,21 @@ export async function startVision(elements: VisionElements): Promise<void> {
     }
     lastVideoTime = elements.video.currentTime
 
-    const result = landmarker.detectForVideo(elements.video, performance.now())
+    const timestampMs = performance.now()
+    const result = landmarker.detectForVideo(elements.video, timestampMs)
     drawFrame(elements.canvas, elements.video, result)
 
-    const handCount = result.landmarks.length
+    const hands: VisionHand[] = []
+    for (let i = 0; i < result.landmarks.length; i++) {
+      const label = result.handedness[i]?.[0]?.categoryName
+      if (!label) {
+        continue
+      }
+      hands.push({ landmarks: result.landmarks[i], handedness: label })
+    }
+    callbacks.onFrame?.(hands, timestampMs)
+
+    const handCount = hands.length
     elements.status.textContent =
       handCount === 0 ? 'Show your hands to the camera' : `Tracking ${handCount} hand${handCount === 1 ? '' : 's'}`
 
