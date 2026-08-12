@@ -12,17 +12,60 @@ body {
 #app {
   min-height: 100svh;
   display: grid;
-  place-content: center;
-  text-align: center;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.shell {
+  width: min(1280px, 100%);
+  display: grid;
+  gap: 12px;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
 }
 
 h1 {
   font-weight: 500;
   letter-spacing: -0.04em;
-  margin: 0 0 8px;
+  margin: 0;
+  font-size: 28px;
 }
 
-p {
+.fps {
+  font-variant-numeric: tabular-nums;
+  color: #9ca3af;
+}
+
+.stage {
+  position: relative;
+  background: #0a0a0a;
+  border: 1px solid #2e303a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.stage video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+#status {
   margin: 0;
   color: #9ca3af;
 }
