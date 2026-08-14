@@ -15,7 +15,6 @@ export type AppSettings = {
 export type UiElements = {
   video: HTMLVideoElement
   canvas: HTMLCanvasElement
-  fps: HTMLElement
   status: HTMLElement
   chordName: HTMLElement
   leftRaw: HTMLElement
@@ -25,34 +24,7 @@ export type UiElements = {
   startAudio: HTMLButtonElement
 }
 
-const DEGREE_GESTURES = [
-  '1 · index',
-  '2 · index, middle',
-  '3 · index, middle, ring',
-  '4 · index, middle, ring, pinky',
-  '5 · open palm',
-  '6 · thumb',
-  '7 · thumb, index',
-  '8 · thumb, index, middle',
-] as const
-
-const TYPE_GESTURES = [
-  '1 · major',
-  '2 · minor',
-  '3 · maj7',
-  '4 · min7',
-  '5 · dominant7',
-  '6 · dim',
-  '7 · aug',
-  '8 · add9',
-  '9 · power',
-] as const
-
 const WAVEFORMS = ['fatsawtooth', 'sawtooth', 'square', 'sine', 'triangle'] as const
-
-function gestureList(items: readonly string[]): string {
-  return items.map((item) => `<li>${item}</li>`).join('')
-}
 
 function tonicOptions(): string {
   return TONICS.map((name, i) => `<option value="${i}">${name}</option>`).join('')
@@ -68,31 +40,24 @@ export function mountUi(
 ): { elements: UiElements; settings: AppSettings } {
   root.innerHTML = `
     <div class="shell">
-      <div class="main">
-        <header class="topbar">
-          <h1>synthcv</h1>
-          <span id="fps" class="fps">FPS: --</span>
-        </header>
-        <div id="chord-name" class="chord-name">—</div>
-        <div class="stage">
-          <video id="webcam" playsinline autoplay muted></video>
-          <canvas id="overlay" width="1280" height="720"></canvas>
-        </div>
-        <div class="readout">
-          <div class="hand-readout">
-            <h2>Left · degree</h2>
-            <p>raw <span id="left-raw">—</span></p>
-            <p>committed <span id="left-committed">—</span></p>
-          </div>
-          <div class="hand-readout">
-            <h2>Right · type</h2>
-            <p>raw <span id="right-raw">—</span></p>
-            <p>committed <span id="right-committed">—</span></p>
-          </div>
-        </div>
-        <p id="status">Starting camera…</p>
+      <div id="chord-name" class="chord-name">—</div>
+      <div class="stage">
+        <video id="webcam" playsinline autoplay muted></video>
+        <canvas id="overlay" width="1280" height="720"></canvas>
       </div>
-      <aside class="panel">
+      <div class="readout">
+        <div class="hand-readout">
+          <h2>Left · degree</h2>
+          <p>raw <span id="left-raw">—</span></p>
+          <p>committed <span id="left-committed">—</span></p>
+        </div>
+        <div class="hand-readout">
+          <h2>Right · type</h2>
+          <p>raw <span id="right-raw">—</span></p>
+          <p>committed <span id="right-committed">—</span></p>
+        </div>
+      </div>
+      <div class="controls">
         <section class="panel-section">
           <h2>Key</h2>
           <label class="field">
@@ -142,20 +107,8 @@ export function mountUi(
             <output id="stability-value">${CONFIG.stabilizer.voteCount} / 8</output>
           </label>
         </section>
-        <section class="panel-section cheat">
-          <h2>Gestures</h2>
-          <div class="cheat-grid">
-            <div>
-              <h3>Left · degree</h3>
-              <ol>${gestureList(DEGREE_GESTURES)}</ol>
-            </div>
-            <div>
-              <h3>Right · type</h3>
-              <ol>${gestureList(TYPE_GESTURES)}</ol>
-            </div>
-          </div>
-        </section>
-      </aside>
+      </div>
+      <p id="status">Starting camera…</p>
     </div>
   `
 
@@ -218,7 +171,6 @@ export function mountUi(
     elements: {
       video: root.querySelector<HTMLVideoElement>('#webcam')!,
       canvas: root.querySelector<HTMLCanvasElement>('#overlay')!,
-      fps: root.querySelector<HTMLElement>('#fps')!,
       status: root.querySelector<HTMLElement>('#status')!,
       chordName: root.querySelector<HTMLElement>('#chord-name')!,
       leftRaw: root.querySelector<HTMLElement>('#left-raw')!,

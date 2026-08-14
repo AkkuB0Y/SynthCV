@@ -6,8 +6,8 @@ export const CONFIG = {
     delegate: 'GPU' as const,
   },
   camera: {
-    width: 1280,
-    height: 720,
+    width: 1600,
+    height: 900,
   },
   fingers: {
     extensionThreshold: 1.05,

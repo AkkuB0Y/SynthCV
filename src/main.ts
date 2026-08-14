@@ -11,7 +11,7 @@ import { getExtendedFingers, patternToNumber } from './fingers.ts'
 import { chordName, chordToMidiNotes, tonicMidi } from './music.ts'
 import { Stabilizer } from './stabilizer.ts'
 import { mountUi } from './ui.ts'
-import { startVision, type VisionHand } from './vision.ts'
+import { startVision, type HandPaint, type VisionHand } from './vision.ts'
 
 const TYPE_NAMES = [
   '',
@@ -20,7 +20,7 @@ const TYPE_NAMES = [
   'maj7',
   'min7',
   'dominant7',
-  'dim',
+  'dim7',
   'aug',
   'add9',
   'power',
@@ -107,6 +107,21 @@ function assignHands(hands: VisionHand[], swap: boolean): { left?: VisionHand; r
   return assigned
 }
 
+function paintForHand(
+  hand: VisionHand,
+  assigned: { left?: VisionHand; right?: VisionHand },
+  leftRead: { raw: number | null; present: boolean },
+  rightRead: { raw: number | null; present: boolean },
+): HandPaint {
+  if (hand === assigned.left) {
+    return { recognized: leftRead.raw !== null }
+  }
+  if (hand === assigned.right) {
+    return { recognized: rightRead.raw !== null }
+  }
+  return { recognized: false }
+}
+
 void startVision(elements, {
   onFrame(hands, timestampMs) {
     if (settings.stability !== lastStability) {
@@ -130,9 +145,9 @@ void startVision(elements, {
       }
     }
 
-    const { left, right } = assignHands(hands, settings.swapHands)
-    const leftRead = rawFromHand(left, 8)
-    const rightRead = rawFromHand(right, 9)
+    const assigned = assignHands(hands, settings.swapHands)
+    const leftRead = rawFromHand(assigned.left, 8)
+    const rightRead = rawFromHand(assigned.right, 9)
     const degree = leftStab.push(leftRead.raw, leftRead.present, timestampMs)
     const type = rightStab.push(rightRead.raw, rightRead.present, timestampMs)
 
@@ -152,6 +167,8 @@ void startVision(elements, {
         releaseAll()
       }
     }
+
+    return hands.map((hand) => paintForHand(hand, assigned, leftRead, rightRead))
   },
 }).catch((error: unknown) => {
   const message = error instanceof Error ? error.message : String(error)

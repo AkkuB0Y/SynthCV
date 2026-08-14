@@ -22,7 +22,7 @@ todos:
     status: completed
   - id: polish
     content: "Phase 6: colour landmarks by recognition state, README with setup and gesture tables, then optional extensions"
-    status: pending
+    status: completed
 isProject: false
 ---
 
